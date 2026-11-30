@@ -1,6 +1,6 @@
 {
   "name": "angular-grid",
-  "version": "17.1.5",
+  "version": "17.2.0",
   "scripts": {
     "ng": "ng",
     "prestart": "npm install",

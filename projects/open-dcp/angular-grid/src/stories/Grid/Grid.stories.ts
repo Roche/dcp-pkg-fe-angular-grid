@@ -414,6 +414,31 @@ export const StikyHeader: Story = {
   }
 };
 
+export const StikyHeaderWithGlobalSearch: Story = {
+  render: (args) => ({
+    props: {
+      ...args,
+      downloadCsvClick: action('downloadCsvClick triggered'),
+    },
+    template: `
+      <div style="width: 100%">
+        <odcp-grid style="width: 100%"
+          [downloadCsv]="downloadCsv"
+          (downloadCsvClick)="downloadCsvClick()"
+          [globalSearch]="globalSearch"
+          [rows]="rows"
+          [stickyHeader]="stickyHeader"
+          [columns]="columns"></odcp-grid>
+      </div>
+    `
+  }),
+  args: {
+    stickyHeader: true,
+    downloadCsv: true,
+    globalSearch: true,
+    ...BasicUsage.args
+  }
+};
 export const DownloadCsv: Story = {
   render: (args) => ({
     props: {

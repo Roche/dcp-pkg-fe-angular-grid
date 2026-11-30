@@ -1,20 +1,24 @@
-<div class="dcp-table-container" #tableContainer [ngStyle]="computedStyle()">
-  <div *ngIf="downloadCsv" class="dcp-table-header">
-    <button mat-icon-button class="dcp-download-button"
-      (click)="handleDownloadCsv()" aria-label="Download CSV">
-      <mat-icon>download</mat-icon>
-    </button>
-  </div>
-  <div *ngIf="globalSearch">
+<div class="dcp-table-header">
+  <div *ngIf="globalSearch" class="dcp-search-container">
     <mat-form-field appearance="fill" class="full-width">
       <mat-label>{{'odcp.search' | translate}}</mat-label>
       <input matInput #globalSearchInput (input)="onGlobalSearchInput($event)">
-      <button matSuffix mat-icon-button type="button" aria-label="Clear filter"
-              *ngIf="searchQuery.length > 0" (click)="clearGlobalSearch(globalSearchInput)" class="clear-button">
-        <mat-icon>close</mat-icon>
-      </button>
+      <odcp-icon-button matSuffix 
+                        aria-label="Clear filter"
+                        *ngIf="searchQuery.length > 0" 
+                        (click)="clearGlobalSearch(globalSearchInput)">
+        close
+      </odcp-icon-button>
     </mat-form-field>
   </div>
+  <odcp-icon-button *ngIf="downloadCsv"
+                    class="dcp-download-button" 
+                    (click)="handleDownloadCsv()" 
+                    aria-label="Download CSV">
+    download
+  </odcp-icon-button>
+</div>
+<div class="dcp-table-container" #tableContainer [ngStyle]="computedStyle()">
   <table>
     <colgroup>
       <col *ngIf="selectable" style="width: 5%">

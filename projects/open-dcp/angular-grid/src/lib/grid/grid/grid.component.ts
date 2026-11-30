@@ -28,6 +28,8 @@ import {takeUntil} from "rxjs/operators";
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { IconButtonComponent } from '@open-dcp/angular-basic-components';
+
 @Component({
   selector: 'odcp-grid',
   standalone: true,
@@ -40,26 +42,9 @@ import { MatInputModule } from '@angular/material/input';
     HeaderCellComponent,
     BodyCellComponent,
     TranslateModule,
+    IconButtonComponent
   ],
-  templateUrl: './grid.component.html',
-  styles: [
-    `.clear-button {
-      border-radius: 50% !important;
-      width: 24px !important;
-      height: 24px !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 !important;
-
-      .mat-icon {
-        font-size: 16px;
-        width: 16px;
-        height: 16px;
-        line-height: 16px;
-      }
-    }`
-  ]
+  templateUrl: './grid.component.html'
 })
 export class DcpTableComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
   @Input({ required: true }) rows!: Record<string, any>[];
@@ -84,6 +69,7 @@ export class DcpTableComponent implements OnInit, OnChanges, AfterViewInit, OnDe
   };
   @Input() downloadCsv = false;
   @Output() downloadCsvClick?: EventEmitter<void> = new EventEmitter<void>();
+  @Output() gridReady: EventEmitter<GridService> = new EventEmitter<GridService>();
 
   @ViewChild('tableContainer') tableContainer!: ElementRef<HTMLDivElement>;
 
@@ -162,6 +148,8 @@ export class DcpTableComponent implements OnInit, OnChanges, AfterViewInit, OnDe
     if (this.apiMode) {
       this.gridService.enableApiMode();
     }
+
+    this.gridReady.emit(this.gridService);
     // Initial subscriptions (could also be in ngAfterViewInit if DOM element needed for GridService initialization)
     this.gridService.getState().pipe(takeUntil(this.destroy$)).subscribe((state) => {
       this.renderRows = state.renderRows;
