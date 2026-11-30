@@ -36,7 +36,7 @@
     "zone.js": "~0.14.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^17.3.17",
+    "@angular-devkit/build-angular": "^22.3.0",
     "@angular/cli": "^17.3.4",
     "@angular/compiler-cli": "^17.3.0",
     "@compodoc/compodoc": "^2.0.0",
@@ -45,7 +45,7 @@
     "@storybook/addon-interactions": "^8.6.14",
     "@storybook/addon-onboarding": "^8.6.14",
     "@storybook/addon-styling-webpack": "^1.0.1",
-    "@storybook/angular": "^8.6.14",
+    "@storybook/angular": "^10.6.9",
     "@storybook/blocks": "^8.6.14",
     "@storybook/test": "^8.6.14",
     "@types/jasmine": "~5.1.0",
