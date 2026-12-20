@@ -5,6 +5,7 @@ import {
   OnInit,
   AfterViewInit,
   OnDestroy,
+  ChangeDetectorRef,
   SimpleChanges,
   ViewChild,
   ElementRef,
@@ -25,10 +26,17 @@ import {Subject} from 'rxjs';
 import {BodyCellSpecialValues, GridColumn} from "../../models/grid.models";
 import {DisplayFormat, FilterCondition, FilterGroup, GridOptions, GridService, RenderRow, SortingCondition} from "@open-dcp/grid";
 import {takeUntil} from "rxjs/operators";
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import {TranslateService} from '@ngx-translate/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { IconButtonComponent } from '@open-dcp/angular-basic-components';
+import { IconButtonComponent, OdcpTranslatePipe } from '@open-dcp/angular-basic-components';
+
+type DropPosition = 'before' | 'after';
+
+interface DropTarget {
+ globaIndex: number;
+  position: DropPosition;
+}
 
 @Component({
   selector: 'odcp-grid',
@@ -41,7 +49,7 @@ import { IconButtonComponent } from '@open-dcp/angular-basic-components';
     MatInputModule,
     HeaderCellComponent,
     BodyCellComponent,
-    TranslateModule,
+    OdcpTranslatePipe,
     IconButtonComponent
   ],
   templateUrl: './grid.component.html'
@@ -62,16 +70,20 @@ export class DcpTableComponent implements OnInit, OnChanges, AfterViewInit, OnDe
   @Input() globalSearch: boolean = false;
   @Input() caseInsensitiveFiltering: boolean = false;
   @Input() stickyHeader: boolean = false;
+  @Input() reorderable: boolean = false;
   @Input() height?: number;
   @Input() specialDisplayValues: BodyCellSpecialValues = {
     'null': 'N/A',
     'undefined': 'N/A'
   };
   @Input() downloadCsv = false;
+  @Input() allowHeaderTooltip = false;
+
   @Output() downloadCsvClick?: EventEmitter<void> = new EventEmitter<void>();
   @Output() gridReady: EventEmitter<GridService> = new EventEmitter<GridService>();
+  @Output() reorder = new EventEmitter<any[]>();
 
-  @ViewChild('tableContainer') tableContainer!: ElementRef<HTMLDivElement>;
+  @ViewChild('tableContainer', { static: true }) tableContainer!: ElementRef<HTMLDivElement>;
 
   // Reactive properties for virtual scrolling and rendering
   firstRowHeight: number = 0;
@@ -110,7 +122,13 @@ export class DcpTableComponent implements OnInit, OnChanges, AfterViewInit, OnDe
 
   searchQuery: string = '';
 
-  constructor(private readonly translate: TranslateService) {
+  dragIndex: number | null = null;
+  dropTarget: DropTarget | null = null;
+
+  constructor(
+    private readonly translate: TranslateService,
+    private readonly changeDetectorRef: ChangeDetectorRef
+  ) {
     // Initialize GridService here, or inject if it's an application-wide singleton.
     // Ensure all props needed for GridService constructor are available.
     // For simplicity, instantiating here as in Vue example.
@@ -150,12 +168,12 @@ export class DcpTableComponent implements OnInit, OnChanges, AfterViewInit, OnDe
     }
 
     this.gridReady.emit(this.gridService);
-    // Initial subscriptions (could also be in ngAfterViewInit if DOM element needed for GridService initialization)
     this.gridService.getState().pipe(takeUntil(this.destroy$)).subscribe((state) => {
       this.renderRows = state.renderRows;
       this.firstRowHeight = state.firstRowHeight;
       this.lastRowHeight = state.lastRowHeight;
       this.startIndex = state.startIndex;
+      this.changeDetectorRef.markForCheck();
     });
 
     this.gridService.getSelected().pipe(takeUntil(this.destroy$)).subscribe((selectedRows) => {
@@ -186,8 +204,11 @@ export class DcpTableComponent implements OnInit, OnChanges, AfterViewInit, OnDe
 
   ngAfterViewInit(): void {
     if (this.tableContainer) {
+      // Measure the container only now, when the [height] style and the layout are applied (in ngOnInit it still has
+      // the stylesheet height). Rendering the measured rows in the same pass avoids NG0100.
       this.gridService.attachContainer(this.tableContainer.nativeElement);
       this.tableContainer.nativeElement.addEventListener('scroll', this.handleScroll.bind(this));
+      this.changeDetectorRef.detectChanges();
     }
   }
 
@@ -245,10 +266,100 @@ export class DcpTableComponent implements OnInit, OnChanges, AfterViewInit, OnDe
     });
   };
 
-
   clearGlobalSearch(input: HTMLInputElement) {
     input.value = '';
     this.searchQuery = '';
     this.applyGlobalSearch('');
+  }
+
+  //Drag and drop related
+  isDragging(row: any): boolean {
+    return row?.globaIndex === this.dragIndex;
+  }
+
+  isDropTarget(row: any, position: DropPosition): boolean {
+    return (
+      row?.globaIndex !== this.dragIndex &&
+      this.dropTarget?.globaIndex === row.globaIndex &&
+      this.dropTarget?.position === position
+    );
+  }
+
+  onDragStart(event: DragEvent, row: any): void {
+    const handle = event.currentTarget as HTMLElement;
+    const rowElement = handle.closest('tr');
+
+    if (event.dataTransfer) {
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', String(row.globaIndex));
+      if (rowElement) {
+        const rect = rowElement.getBoundingClientRect();
+        event.dataTransfer.setDragImage(
+          rowElement,
+          event.clientX - rect.left,
+          event.clientY - rect.top,
+        );
+      }
+    }
+    this.dragIndex = row.globaIndex;
+  }
+
+  onDragOver(event: DragEvent, row: any): void {
+    if (this.dragIndex === null) return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const position: DropPosition =
+      event.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+
+    if (
+      this.dropTarget?.globaIndex !== row.globaIndex ||
+      this.dropTarget?.position !== position
+    ) {
+      this.dropTarget = { globaIndex: row.globaIndex, position };
+    }
+  }
+
+  onDragLeave(event: DragEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (!next || !(event.currentTarget as HTMLElement).contains(next)) {
+      this.dropTarget = null;
+    }
+  }
+
+  onDrop(event: DragEvent): void {
+    if (this.dragIndex === null) {
+      return;
+    }
+    event.preventDefault();
+    if (this.dropTarget) {
+      const next = this.moveRow(this.dragIndex, this.dropTarget);
+      if (next !== this.rows) {
+        this.reorder.emit(next);
+      }
+    }
+    this.reset();
+  }
+
+  reset(): void {
+    this.dragIndex = null;
+    this.dropTarget = null;
+  }
+
+  private moveRow(dragIndex: number, target: DropTarget) {
+    const targetIndex = target.globaIndex;
+    if (dragIndex === targetIndex || !this.rows[dragIndex] || !this.rows[targetIndex]) {
+      return this.rows;
+    }
+
+    const next = [...this.rows];
+    const [dragged] = next.splice(dragIndex, 1);
+
+    let insertAt = target.position === 'after' ? targetIndex + 1 : targetIndex;
+    if (dragIndex < targetIndex) insertAt -= 1;
+
+    next.splice(insertAt, 0, dragged);
+    return next;
   }
 }

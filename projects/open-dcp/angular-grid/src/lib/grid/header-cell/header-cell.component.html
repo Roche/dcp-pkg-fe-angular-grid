@@ -1,10 +1,12 @@
 <th>
-  <div class="flex justify-between items-center">
-    <span
-      (click)="toggleSortByColumn()"
-      [ngClass]="{'cursor-pointer': sortable}"
-    >
-      {{ column.label | translate}}
+  <div class="flex justify-between items-center"
+       [class.odcp-table-show-header-tooltip]="allowHeaderTooltip">
+    <span class="odcp-table-column-label"
+          (click)="toggleSortByColumn()"
+          [ngClass]="{'cursor-pointer': sortable}"
+          [matTooltip]="column.label | odcpTranslate"
+          [matTooltipDisabled]="!allowHeaderTooltip">
+      {{ column.label | odcpTranslate}}
     </span>
     <span class="odcp-table_filter-wrapper">
       <mat-icon *ngIf="sortDirection">

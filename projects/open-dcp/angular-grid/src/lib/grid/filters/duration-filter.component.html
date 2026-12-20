@@ -1,6 +1,6 @@
 <div>
   <mat-form-field appearance="fill" class="full-width">
-    <mat-label>{{'odcp.operator' | translate}}</mat-label>
+    <mat-label>{{'odcp.operator' | odcpTranslate}}</mat-label>
     <mat-select [(ngModel)]="operator" name="operatorSelect">
       <mat-option *ngFor="let op of operators" [value]="op.value">
         {{ op.label }}
@@ -10,7 +10,7 @@
 
   <div *ngIf="showValueInput" class="flex gap-2 items-end">
     <mat-form-field appearance="fill" class="flex-grow">
-      <mat-label>{{'odcp.duration' | translate}}</mat-label>
+      <mat-label>{{'odcp.duration' | odcpTranslate}}</mat-label>
       <input matInput [(ngModel)]="duration" name="durationInput"
              placeholder="00:00:00"
              [pattern]="'^(\\d{1,2}):([0-5]?\\d):([0-5]?\\d)$'"
@@ -18,7 +18,7 @@
              #durationField="ngModel"
              [class.is-invalid]="durationField.invalid && durationField.touched && durationField.dirty">
       <mat-error *ngIf="durationField.invalid && durationField.touched && durationField.dirty">
-        {{'odcp.grid.filter.errors.invalidDurationFormat' | translate}}
+        {{'odcp.grid.filter.errors.invalidDurationFormat' | odcpTranslate}}
       </mat-error>
       <button *ngIf="duration" matSuffix mat-icon-button (click)="duration = ''; applyFilterEmitter.emit();" aria-label="Clear">
         <mat-icon>close</mat-icon>

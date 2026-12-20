@@ -10,7 +10,7 @@
 
   <div *ngIf="showSingleInput()">
     <mat-form-field appearance="fill" class="full-width">
-      <mat-label>{{'odcp.date' | translate}}</mat-label>
+      <mat-label>{{'odcp.date' | odcpTranslate}}</mat-label>
       <input matInput [matDatepicker]="singlePicker" [formControl]="singleDateControl">
       <mat-datepicker-toggle matSuffix [for]="singlePicker"></mat-datepicker-toggle>
       <mat-datepicker #singlePicker></mat-datepicker>

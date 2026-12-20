@@ -26,7 +26,7 @@ import {FilterDefinition, FilterImplementation, TypesFilterSettings} from "../..
 import {OperatorType} from "@open-dcp/grid";
 import {FilterOperatorService} from "../../services/filter-operator.service";
 import {MatIconModule} from "@angular/material/icon";
-import {TranslateModule} from "@ngx-translate/core";
+import {OdcpTranslatePipe} from "@open-dcp/angular-basic-components";
 import { FilterComponentService } from '../../services/filter-component.service';
 
 
@@ -44,7 +44,7 @@ import { FilterComponentService } from '../../services/filter-component.service'
     MatNativeDateModule,
     MatMenuModule,
     MatButtonModule,
-    TranslateModule
+    OdcpTranslatePipe
   ],
   providers: [
     FilterOperatorService
@@ -55,6 +55,7 @@ import { FilterComponentService } from '../../services/filter-component.service'
 export class DateTimeFilterComponent implements OnInit, OnDestroy, FilterImplementation, OnChanges {
   @Input() filterSettings?: TypesFilterSettings;
   @Input() triggerClearFilter: boolean = false;
+  @Input() defaultOperator: OperatorType = '=';
   @Input() columnValue: any = undefined;
 
   // Implements FilterImplementation
@@ -172,7 +173,7 @@ export class DateTimeFilterComponent implements OnInit, OnDestroy, FilterImpleme
   }
 
   resetFilter(): void { //
-    this.operator = '='; //
+    this.operator = this.defaultOperator; //
     this.date = null; //
     this.time = null; //
     this.rangeStartDate = null; //
@@ -211,6 +212,7 @@ export class DateTimeFilterComponent implements OnInit, OnDestroy, FilterImpleme
 
 
   ngOnInit() {
+    this.operator = this.defaultOperator;
     if (this.filterService) {
       this.componentId = this.filterService.registerComponent(this);
     }

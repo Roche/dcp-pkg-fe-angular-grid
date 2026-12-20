@@ -1,6 +1,6 @@
 <div>
   <mat-form-field appearance="fill" class="full-width">
-    <mat-label>{{'odcp.operator' | translate}}</mat-label>
+    <mat-label>{{'odcp.operator' | odcpTranslate}}</mat-label>
     <mat-select [(ngModel)]="operatorValue" name="operatorSelect">
       <mat-option *ngFor="let op of operators" [value]="op.value">
         {{ op.label }}
@@ -10,7 +10,7 @@
 
   <div *ngIf="showSingleInput" class="flex gap-2">
     <mat-form-field appearance="fill" class="flex-grow">
-      <mat-label>{{'odcp.date' | translate}}</mat-label>
+      <mat-label>{{'odcp.date' | odcpTranslate}}</mat-label>
       <input matInput [matDatepicker]="picker" [(ngModel)]="date" name="singleDate">
       <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
@@ -20,7 +20,7 @@
     </mat-form-field>
 
     <mat-form-field appearance="fill" class="flex-grow">
-      <mat-label>{{'odcp.time' | translate}}</mat-label>
+      <mat-label>{{'odcp.time' | odcpTranslate}}</mat-label>
       <input matInput [(ngModel)]="time" name="singleTime" readonly [matMenuTriggerFor]="timeMenu" #menuTimeTrigger="matMenuTrigger">
       <button *ngIf="time" matSuffix mat-icon-button (click)="time = null" aria-label="Clear">
         <mat-icon>close</mat-icon>
@@ -38,7 +38,7 @@
   <div *ngIf="showRangeInput">
     <div class="flex gap-2">
       <mat-form-field appearance="fill" class="flex-grow">
-        <mat-label>{{'odcp.startDate' | translate}}</mat-label>
+        <mat-label>{{'odcp.startDate' | odcpTranslate}}</mat-label>
         <input matInput [matDatepicker]="startDatePicker" [(ngModel)]="rangeStartDate" name="rangeStartDate">
         <mat-datepicker-toggle matSuffix [for]="startDatePicker"></mat-datepicker-toggle>
         <mat-datepicker #startDatePicker></mat-datepicker>
@@ -48,7 +48,7 @@
       </mat-form-field>
 
       <mat-form-field appearance="fill" class="flex-grow">
-        <mat-label>{{'odcp.startTime' | translate}}</mat-label>
+        <mat-label>{{'odcp.startTime' | odcpTranslate}}</mat-label>
         <input matInput [(ngModel)]="rangeStartTime" name="rangeStartTime" readonly [matMenuTriggerFor]="startTimeMenu" #menuStartTimeTrigger="matMenuTrigger">
         <button *ngIf="rangeStartTime" matSuffix mat-icon-button (click)="rangeStartTime = null" aria-label="Clear">
           <mat-icon>close</mat-icon>
@@ -56,7 +56,7 @@
         <mat-menu #startTimeMenu="matMenu" class="time-picker-menu">
           <div style="padding: 16px;">
             <input matInput type="time" [(ngModel)]="rangeStartTime" (change)="onTimeSelected(rangeStartTime, 'start')" style="width: 100%;">
-            <p class="text-sm text-muted">{{'odcp.timeFormat24' | translate}}</p>
+            <p class="text-sm text-muted">{{'odcp.timeFormat24' | odcpTranslate}}</p>
             <button mat-button (click)="menuStartTimeTrigger.closeMenu()">Close</button>
           </div>
         </mat-menu>
@@ -65,7 +65,7 @@
 
     <div class="flex gap-2">
       <mat-form-field appearance="fill" class="flex-grow">
-        <mat-label>{{'odcp.endDate' | translate}}</mat-label>
+        <mat-label>{{'odcp.endDate' | odcpTranslate}}</mat-label>
         <input matInput [matDatepicker]="endDatePicker" [(ngModel)]="rangeEndDate" name="rangeEndDate">
         <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
         <mat-datepicker #endDatePicker></mat-datepicker>
@@ -75,7 +75,7 @@
       </mat-form-field>
 
       <mat-form-field appearance="fill" class="flex-grow">
-        <mat-label>{{'odcp.endTime' | translate}}</mat-label>
+        <mat-label>{{'odcp.endTime' | odcpTranslate}}</mat-label>
         <input matInput [(ngModel)]="rangeEndTime" name="rangeEndTime" readonly [matMenuTriggerFor]="endTimeMenu" #menuEndTimeTrigger="matMenuTrigger">
         <button *ngIf="rangeEndTime" matSuffix mat-icon-button (click)="rangeEndTime = null" aria-label="Clear">
           <mat-icon>close</mat-icon>
@@ -83,7 +83,7 @@
         <mat-menu #endTimeMenu="matMenu" class="time-picker-menu">
           <div style="padding: 16px;">
             <input matInput type="time" [(ngModel)]="rangeEndTime" (change)="onTimeSelected(rangeEndTime, 'end')" style="width: 100%;">
-            <p class="text-sm text-muted">{{'odcp.timeFormat24' | translate}}</p>
+            <p class="text-sm text-muted">{{'odcp.timeFormat24' | odcpTranslate}}</p>
             <button mat-button (click)="menuEndTimeTrigger.closeMenu()">Close</button>
           </div>
         </mat-menu>

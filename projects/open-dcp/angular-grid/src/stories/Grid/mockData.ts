@@ -53,6 +53,14 @@ export const mockColumns: GridColumn[] = [
 ];
 
 // Mock column definitions
+export const mockColumnsWithLargeHeader: GridColumn[] = [
+  { key: "id", label: "ID Lorem Ipsum is simply dummy text of the printing and typesetting industry", width: "20%", type: "integer" },
+  { key: "name", label: "Name Lorem Ipsum is simply dummy text of the printing and typesetting industry", type: "string", defaultOperator: "contains" },
+  { key: "age", label: "Age Lorem Ipsum is simply dummy text of the printing and typesetting industry", width: "20%", type: "number", defaultOperator: "contains" },
+  { key: "country", label: "Country Lorem Ipsum is simply dummy text of the printing and typesetting industry", width: "40%", type: "string" },
+];
+
+// Mock column definitions
 export const mockColumnsWithTypeFilter: GridColumn[] = [
   { key: "id", label: "ID", width: "10%", type: "integer" },
   { key: "name", label: "Name", width: "30%", type: "string"},

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { FilterDefinition } from '../models/grid.models';
 
 @Injectable()
 export class FilterComponentService {
@@ -13,7 +14,7 @@ export class FilterComponentService {
 
   unregisterComponent(id: string) { this.components.delete(id); }
 
-  getFilterDefinitions(): any[] {
+  getFilterDefinitions(): FilterDefinition[] {
     return [...this.components.values()].map(component => component.getFilterDefinition());
   }
 }

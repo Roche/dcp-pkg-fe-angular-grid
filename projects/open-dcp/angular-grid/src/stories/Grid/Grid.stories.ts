@@ -1,9 +1,10 @@
 import {applicationConfig, Meta, moduleMetadata, StoryFn, StoryObj} from '@storybook/angular';
 import {provideAnimations} from "@angular/platform-browser/animations";
 import {DcpTableComponent} from "../../lib/grid/grid/grid.component";
-import {generateMockRows, mockColumns, mockColumnsWithCustomComponent, mockColumnsWithTypeFilter} from "./mockData";
+import {generateMockRows, mockColumns, mockColumnsWithCustomComponent, mockColumnsWithLargeHeader, mockColumnsWithTypeFilter} from "./mockData";
 import {TranslateModule} from "@ngx-translate/core";
 import { action } from '@storybook/addon-actions';
+import { useArgs } from '@storybook/preview-api';
 
 import {Component, Input, OnInit} from '@angular/core';
 import {CommonModule} from "@angular/common";
@@ -102,6 +103,9 @@ const meta: Meta<DcpTableComponent> = {
   },
   argTypes: {
     selectable: {
+      type: 'boolean'
+    },
+    reorderable: {
       type: 'boolean'
     },
     sortable: {
@@ -219,6 +223,33 @@ export const Selectable: Story = {
   }),
   args: {
     selectable: true,
+    ...BasicUsage.args
+  }
+};
+
+export const Reorderable: Story = {
+  render: (args) => {
+    const [, updateArgs] = useArgs();
+    return {
+      props: {
+        ...args,
+        onReorder: (rows: any[]) => {
+          updateArgs({ rows });
+        },
+      },
+      template: `
+        <div style="width: 100%">
+          <odcp-grid style="width: 100%"
+              [rows]="rows"
+              [reorderable]="reorderable"
+              [columns]="columns"
+              (reorder)="onReorder($event)"></odcp-grid>
+        </div>
+      `
+    }
+  },
+  args: {
+    reorderable: true,
     ...BasicUsage.args
   }
 };
@@ -519,5 +550,30 @@ export const DynamicColumnUpdate: Story = {
         story: 'Demonstrates dynamic column updates — renders with initial columns (id, name, age, country) then automatically replaces them after 2 seconds with a new set (id, name, country) to simulate real-time column configuration changes.',
       },
     },
+  },
+};
+
+export const LargerTableCells: Story = {
+  render: (args) => ({
+    props: {
+      ...args,
+    },
+    template: `
+      <div style="width: 100%">
+        <odcp-grid
+          style="width: 100%"
+          [rows]="rows"
+          [filterable]="filterable"
+          [allowHeaderTooltip]="true"
+          [sortable]="true"
+          [columns]="columns">
+        </odcp-grid>
+      </div>
+    `,
+  }),
+  args: {
+    filterable: true,
+    rows: generateMockRows(100),
+    columns: [...mockColumnsWithLargeHeader],
   },
 };

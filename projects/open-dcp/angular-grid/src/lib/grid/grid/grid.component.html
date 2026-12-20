@@ -1,7 +1,7 @@
 <div class="dcp-table-header">
   <div *ngIf="globalSearch" class="dcp-search-container">
     <mat-form-field appearance="fill" class="full-width">
-      <mat-label>{{'odcp.search' | translate}}</mat-label>
+      <mat-label>{{'odcp.search' | odcpTranslate}}</mat-label>
       <input matInput #globalSearchInput (input)="onGlobalSearchInput($event)">
       <odcp-icon-button matSuffix 
                         aria-label="Clear filter"
@@ -28,40 +28,54 @@
       <col *ngFor="let column of columns" [style.width]="column.width ? column.width : '100%'">
     </colgroup>
     <thead [style]="stickyHeaderStyle()">
-    <tr>
-      <th *ngIf="selectable">
-        <mat-checkbox
-          [indeterminate]="someSelected()"
-          [checked]="allSelected()"
-          (change)="toggleSelectAll()"
-        ></mat-checkbox>
-      </th>
-      <ng-container *ngIf="true; else customHeaderSlot">
-        <odcp-header-cell
-          *ngFor="let column of columns"
-          [gridService]="gridService"
-          [column]="column"
-          [isFiltered]="gridService.hasFilter(column.key)"
-          [sortable]="sortable && !column.notSortable"
-          [sortDirection]="gridService.getSortCondition(column.key)?.direction"
-          [filterable]="filterable && !column.notFilterable"
-          [advancedFilter]="advancedFilter"
-        ></odcp-header-cell>
-      </ng-container>
-      <ng-template #customHeaderSlot>
-      </ng-template>
-    </tr>
+      <tr>
+        <th *ngIf="reorderable">
+          
+        </th>
+        <th *ngIf="selectable">
+          <mat-checkbox
+            [indeterminate]="someSelected()"
+            [checked]="allSelected()"
+            (change)="toggleSelectAll()"
+          ></mat-checkbox>
+        </th>
+        <ng-container *ngIf="true; else customHeaderSlot">
+          <odcp-header-cell
+            *ngFor="let column of columns"
+            [gridService]="gridService"
+            [column]="column"
+            [isFiltered]="gridService.hasFilter(column.key)"
+            [sortable]="sortable && !column.notSortable"
+            [sortDirection]="gridService.getSortCondition(column.key)?.direction"
+            [filterable]="filterable && !column.notFilterable"
+            [advancedFilter]="advancedFilter"
+            [allowHeaderTooltip]="allowHeaderTooltip"
+          ></odcp-header-cell>
+        </ng-container>
+        <ng-template #customHeaderSlot>
+        </ng-template>
+      </tr>
     </thead>
     <tbody>
     <tr class="firstRow" [style.height.px]="firstRowHeight">
-      <td colspan="100%"></td>
+      <td [attr.colspan]="columns.length + (selectable || reorderable ? 1 : 0)"></td>
     </tr>
-    <tr *ngFor="let row of renderRows" [attr.data-global-id]="row.globaIndex">
+    <tr *ngFor="let row of renderRows" 
+        [attr.data-global-id]="row.globaIndex"
+        (dragover)="onDragOver($event, row)"
+        (drop)="onDrop($event)">
       <td *ngIf="selectable">
         <mat-checkbox
           [checked]="selectedIndexes.has(row.globaIndex)"
           (change)="toggleSelection(row.globaIndex)"
         ></mat-checkbox>
+      </td>
+      <td *ngIf="reorderable">
+        <odcp-icon-button draggable="true"
+                          (dragstart)="onDragStart($event, row)"
+                          (dragend)="reset()">
+          drag_indicator
+        </odcp-icon-button>
       </td>
       <odcp-body-cell
         *ngFor="let column of columns"
@@ -71,7 +85,7 @@
       ></odcp-body-cell>
     </tr>
     <tr class="lastRow" [style.height.px]="lastRowHeight">
-      <td colspan="100%"></td>
+      <td [attr.colspan]="columns.length + (selectable ? 1 : 0)"></td>
     </tr>
     </tbody>
   </table>

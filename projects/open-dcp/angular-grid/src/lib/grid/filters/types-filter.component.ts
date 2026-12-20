@@ -12,7 +12,6 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {FormsModule, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup} from '@angular/forms';
-import * as _ from 'underscore';
 
 // Angular Material Modules
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -22,14 +21,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import {FilterDefinition, FilterImplementation, TypesFilterSettings} from "../../models/grid.models";
 import {OperatorType} from "@open-dcp/grid";
-import {TranslateModule} from "@ngx-translate/core";
+import {OdcpTranslatePipe} from "@open-dcp/angular-basic-components";
 import {MatCheckbox} from "@angular/material/checkbox";
 import {Subscription} from "rxjs";
 import {FilterOperatorService} from "../../services/filter-operator.service";
 import {FilterComponentService} from "../../services/filter-component.service";
 
 @Component({
-  selector: 'odcp-string-filter',
+  selector: 'odcp-types-filter',
   standalone: true,
   imports: [
     CommonModule,
@@ -39,7 +38,7 @@ import {FilterComponentService} from "../../services/filter-component.service";
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    TranslateModule,
+    OdcpTranslatePipe,
     MatCheckbox,
     ReactiveFormsModule
   ],

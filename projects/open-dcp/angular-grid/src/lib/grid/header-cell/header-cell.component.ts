@@ -2,13 +2,14 @@ import {Component, Input, AfterViewInit, OnDestroy, ElementRef, Renderer2} from 
 import { CommonModule } from '@angular/common'; // For ngIf, ngClass
 import { MatIconModule } from '@angular/material/icon'; // For Material Icons
 import { MatButtonModule } from '@angular/material/button'; // If you want the label to be a Material button
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 // Assuming these are defined elsewhere in your Angular project
 import { HeaderCellFilterComponent } from '../header-cell-filter/header-cell-filter.component';
 import {FilterCondition, FilterGroup, GridService} from "@open-dcp/grid";
 import {GridColumn} from "../../models/grid.models";
 import {RemoveHost} from "@open-dcp/angular-services";
-import {TranslateModule} from "@ngx-translate/core";
+import {OdcpTranslatePipe} from "@open-dcp/angular-basic-components";
 
 
 @Component({
@@ -18,11 +19,11 @@ import {TranslateModule} from "@ngx-translate/core";
     CommonModule,
     MatIconModule,
     MatButtonModule, // Optional, depending on desired styling
+    MatTooltipModule,
     HeaderCellFilterComponent,
-    TranslateModule
+    OdcpTranslatePipe
   ],
-  templateUrl: './header-cell.component.html',
-  styleUrls: []
+  templateUrl: './header-cell.component.html'
 })
 export class HeaderCellComponent extends RemoveHost implements AfterViewInit, OnDestroy {
   @Input({ required: true }) gridService!: GridService;
@@ -32,6 +33,7 @@ export class HeaderCellComponent extends RemoveHost implements AfterViewInit, On
   @Input() sortable: boolean = false;
   @Input() sortDirection?: 'asc' | 'desc';
   @Input({ required: true }) isFiltered!: boolean;
+  @Input() allowHeaderTooltip: boolean = false;
 
   // No explicit outputs are needed for sorting/filtering in this component,
   // as the GridService handles the state changes directly.

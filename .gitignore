@@ -12,6 +12,9 @@
 npm-debug.log
 yarn-error.log
 
+# Packed library (local testing and the shared CI compat jobs: npm pack ./dist/open-dcp/angular-grid)
+/*.tgz
+
 # IDEs and editors
 .idea/
 .project

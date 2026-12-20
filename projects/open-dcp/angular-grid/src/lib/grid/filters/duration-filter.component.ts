@@ -22,7 +22,7 @@ import { MatIconModule } from '@angular/material/icon'; // For clearable input i
 import { MatButtonModule } from '@angular/material/button';
 import {FilterDefinition, FilterImplementation, TypesFilterSettings} from "../../models/grid.models";
 import {FilterOperatorService, OperatorOption} from "../../services/filter-operator.service";
-import {TranslateModule} from "@ngx-translate/core";
+import {OdcpTranslatePipe} from "@open-dcp/angular-basic-components";
 import { FilterComponentService } from '../../services/filter-component.service';
 
 @Component({
@@ -36,7 +36,7 @@ import { FilterComponentService } from '../../services/filter-component.service'
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    TranslateModule
+    OdcpTranslatePipe
   ],
   providers: [
     FilterOperatorService

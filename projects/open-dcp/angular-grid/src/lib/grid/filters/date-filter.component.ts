@@ -21,7 +21,7 @@ import { OperatorType } from '@open-dcp/grid';
 import {FilterOperatorService} from "../../services/filter-operator.service";
 import {MatIconModule} from "@angular/material/icon";
 import {FilterDefinition, FilterImplementation, TypesFilterSettings} from "../../models/grid.models";
-import {TranslateModule} from "@ngx-translate/core";
+import {OdcpTranslatePipe} from "@open-dcp/angular-basic-components";
 import { FilterComponentService } from '../../services/filter-component.service';
 
 @Component({
@@ -37,7 +37,7 @@ import { FilterComponentService } from '../../services/filter-component.service'
     MatNativeDateModule,
     MatButtonModule,
     MatIconModule,
-    TranslateModule
+    OdcpTranslatePipe
   ],
   providers: [
     FilterOperatorService

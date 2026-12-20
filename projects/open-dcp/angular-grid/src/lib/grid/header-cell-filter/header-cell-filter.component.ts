@@ -117,7 +117,7 @@ export class HeaderCellFilterComponent implements OnInit, OnDestroy {
   }
 
   applyFilter(): void {
-    const filterValues = this.filterService.getFilterDefinitions();
+    const filterValues = this.filterService.getFilterDefinitions().flat();
   
     if (filterValues.length === 0) {
       return;
@@ -216,6 +216,15 @@ export class HeaderCellFilterComponent implements OnInit, OnDestroy {
         columnValue: this.columnValue,
       };
     }
+
+    if (this.filterType === 'types') {
+      return {
+        filterSettings: this.filterSettings,
+        triggerClearFilter: this.triggerClearFilter.value,
+        columnValue: this.columnValue
+      }
+    }
+
     return {
       filterSettings: this.filterSettings,
       triggerClearFilter: this.triggerClearFilter.value,
